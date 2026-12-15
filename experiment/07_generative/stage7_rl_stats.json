@@ -1,0 +1,41 @@
+{
+  "method": "REINVENT 4 staged learning (DAP, sigma 128, 200 스텝 × 배치 128, CPU). 보상 = QED·SA·MW·logP 기하평균, IdenticalMurckoScaffold 다양성 필터",
+  "reward_has_activity": false,
+  "generated_total": 25600,
+  "rdkit_valid_rate": 0.9928,
+  "n_unique_valid": 25392,
+  "n_stage1_passed": 19739,
+  "stage1_pass_rate": 0.7774,
+  "stage1_library_pass_rate": 0.4133,
+  "stage1_prior_pass_rate": 0.4639,
+  "fail_counts": {
+    "lipinski": 768,
+    "veber": 178,
+    "pains": 732,
+    "brenk": 4643,
+    "element": 138
+  },
+  "pred_lgbm": {
+    "mean": 6.119,
+    "median": 6.156,
+    "p99": 7.439,
+    "max": 8.112
+  },
+  "pred_rf_median": 6.204,
+  "pred_svm_median": 5.981,
+  "library_lgbm": {
+    "median": 6.22,
+    "p99": 7.466,
+    "n": 1197731
+  },
+  "n_above_library_p99": 179,
+  "pct_above_library_p99": 0.907,
+  "n_lgbm_ge_7": 1156,
+  "pct_lgbm_ge_7": 5.856,
+  "library_pct_lgbm_ge_7": 7.224,
+  "n_consensus_2of3_ge_7": 0,
+  "pct_consensus_2of3_ge_7": 0.0,
+  "max_sim_active_median": 0.294,
+  "n_unique_murcko_after_stage1": 16661,
+  "final8_lgbm_median": 7.995
+}

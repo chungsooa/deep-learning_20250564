@@ -1,0 +1,14 @@
+ligand,group,Gly863_hbond,Gly863_dist,Ser904_hbond,Ser904_dist,Tyr907_stacking,Tyr907_dist,Tyr896_stacking,Tyr896_dist,His862_contact,Ala898_contact,Glu988_contact,Lys903_contact
+올라파립 결정 구조 (09L),결정 구조,True,2.8,True,2.61,True,3.54,True,3.52,True,True,True,True
+CHEMBL3740114,최종후보,True,2.85,True,2.77,True,3.62,True,3.55,True,True,True,True
+CHEMBL3742216,최종후보,True,2.9,True,2.75,True,3.71,True,3.76,True,True,True,True
+CHEMBL3981049,최종후보,True,2.86,True,2.83,True,3.62,True,3.68,True,True,True,True
+CHEMBL4465805,최종후보,True,2.86,True,2.72,True,3.71,True,3.8,True,True,True,True
+CHEMBL4802152,최종후보,True,2.8,True,2.85,True,3.61,True,3.62,True,True,True,True
+CHEMBL5198673,최종후보,True,2.86,True,2.71,True,3.69,True,3.68,True,True,True,True
+CHEMBL5631418,최종후보,True,2.84,True,2.75,True,3.73,True,3.61,True,True,True,True
+CHEMBL5633842,최종후보,True,2.83,True,2.76,True,3.76,True,3.59,True,True,True,True
+CHEMBL1094636,승인약물,True,3.07,True,3.02,True,4.3,True,4.37,True,True,False,False
+CHEMBL1173055,승인약물,False,5.07,False,9.14,False,6.36,True,3.52,True,False,False,False
+CHEMBL3137320,승인약물,False,4.48,False,8.28,True,3.74,True,4.21,True,True,False,False
+CHEMBL521686,승인약물,True,2.82,True,2.71,True,3.66,True,3.51,True,True,True,True

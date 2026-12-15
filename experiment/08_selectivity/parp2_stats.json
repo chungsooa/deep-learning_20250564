@@ -1,0 +1,31 @@
+{
+  "parp2_target": "CHEMBL5366 (UniProt Q9UGN5)",
+  "parp2_raw_rows": 1083,
+  "parp2_unique": 802,
+  "parp2_train_after_drug_holdout": 798,
+  "parp2_cv": {
+    "rmse": 0.77,
+    "spearman": 0.761,
+    "auc": 0.94,
+    "n": 798,
+    "n_scaffolds": 390,
+    "seconds": 1.7
+  },
+  "overlap_with_parp1_trainset": 691,
+  "overlap_pct": 86.6,
+  "drugs_selectivity": {
+    "median": 0.485,
+    "values": {
+      "올라파립": -0.011,
+      "니라파립": 1.135,
+      "루카파립": 0.901,
+      "탈라조파립": 0.068
+    }
+  },
+  "candidates_selectivity": {
+    "median": -0.796,
+    "min": -1.459,
+    "max": 0.089
+  },
+  "note": "PARP1과 PARP2는 촉매 부위가 매우 비슷해 승인 약물도 선택성이 거의 없다. 선택성 0 부근이 정상이며, 큰 양수는 모델 차이일 가능성을 먼저 의심해야 한다."
+}

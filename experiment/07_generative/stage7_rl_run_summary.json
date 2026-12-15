@@ -1,0 +1,20 @@
+{
+  "source_csv": "reinvent_parp1_1.csv",
+  "generated_total": 25600,
+  "rdkit_valid_count": 25415,
+  "rdkit_valid_rate": 0.9927734375,
+  "unique_valid_canonical_smiles": 25392,
+  "unique_Murcko_scaffolds_among_valid": 20716,
+  "steps": 200,
+  "batch_size": 128,
+  "reward_step1_mean": 0.45987261562500004,
+  "reward_last10_steps_mean": 0.6593207302343751,
+  "reward_first10_steps_mean": 0.46185031374999996,
+  "SA_step1_mean_lower_better": 2.9493393700787403,
+  "SA_last10_steps_mean_lower_better": 2.4198689390710215,
+  "SA_first10_steps_mean_lower_better": 2.9158000541518123,
+  "Murcko_scaffolds_first10_steps_union": 1018,
+  "Murcko_scaffolds_last10_steps_union": 1196,
+  "cumulative_unique_scaffolds_step1": 105,
+  "cumulative_unique_scaffolds_final": 20716
+}

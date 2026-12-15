@@ -1,0 +1,11 @@
+{
+  "target": "CHEMBL5366",
+  "raw_rows": 1083,
+  "unique_molecules": 802,
+  "skipped": {
+    "no_smiles": 0,
+    "no_pchembl": 0,
+    "non_human": 0,
+    "not_binding": 23
+  }
+}

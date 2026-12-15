@@ -17,7 +17,7 @@ ChEMBL 37 전체 화합물에서 출발해, 계산 비용이 싼 모델부터 �
 
 | 폴더 | 내용 |
 | --- | --- |
-| `experiment/` | 계산 결과, 그림 16종, 실행 스크립트. 보고서의 모든 수치가 여기서 나온다 |
+| `experiment/` | 계산 결과, 그림 21종, 실행 스크립트. 보고서의 모든 수치가 여기서 나온다 |
 | `skill/` | 보고서 작성 지침 (Solar Pro 4가 읽는다) |
 | `report/` | 최종 보고서 (docx/pdf, 본문 11pt, 최대 20장) |
 
@@ -37,6 +37,25 @@ ChEMBL 37 전체 화합물에서 출발해, 계산 비용이 싼 모델부터 �
 | 4a·4b | AutoDock Vina 도킹 → Vinardo 재채점 | 120 |
 | 6 | Butina 골격 군집화 · 합성 접근성 · 신규성 | **8** |
 
+4단계 뒤에 두 가지를 더 붙였다. **5단계**는 최종 8개의 포켓 접촉을 올라파립 결정 구조와
+대조했고(8개 전부 같은 6가지 접촉, Gly863·Ser904 수소결합 거리가 결정 구조와 거의 같다),
+**7단계**는 생성 모델로 화학 공간을 넓혀 봤다. **8단계** PARP2 선택성은 시도했으나
+양성 대조군 검증을 통과하지 못했고, 실패한 그대로 남겼다.
+
+## 7단계 — 구조 생성 세 가지를 비교했다
+
+| 방법 | 1단계 통과율 | 예측 활성 7.0 이상 | 결론 |
+| --- | ---: | ---: | --- |
+| 라이브러리 (기준) | 41.3% | 7.2% | — |
+| REINVENT 4 PubChem prior (목적함수 없음) | 46.4% | 4.4% | 물성은 비슷, 활성은 오히려 짐 |
+| STONED-SELFIES GA (활성을 적합도로) | — | — | **보상 해킹**: 적합도로 쓴 LightGBM만 +0.92, 안 쓴 RandomForest는 +0.09 |
+| REINVENT 4 강화학습 (물성을 보상으로) | 77.7% | 5.9% | 보상에 넣은 것만 올랐다 |
+
+세 번 다 같은 답이 나왔다. **보상에 넣은 항목은 오르고, 넣지 않은 항목은 오르지 않는다.**
+GA는 40세대 만에 적합도를 8.00 → 8.92로 올렸지만 그건 활성이 아니라 채점에 쓴 모델의
+빈틈을 찾은 것이고, 합성 접근성은 2.89 → 4.75로 나빠졌다. 생성 분자 중 모델 3종 중
+2종 합의로 7.0을 넘긴 것은 **0개**다.
+
 단계 순서는 취향이 아니라 강제다. 1b 규칙 필터는 분자당 0.12 ms, 4a 도킹은 분자당 7.8초로
 **약 65,000배** 차이가 난다. 290만 개를 전부 도킹하면 단순 계산으로 수백 년이 걸린다.
 
@@ -46,6 +65,7 @@ ChEMBL 37 전체 화합물에서 출발해, 계산 비용이 싼 모델부터 �
 - **잘못된 타겟 대조**: 같은 라이브러리에 BACE1용 모델을 쓰면 같은 4종이 상위 26~73%로 흩어진다 (`figures/fig06`).
 - **재도킹 검증**: 7KK4의 올라파립을 다시 도킹해 RMSD 1.25 Å (`04_docking/redock_validation.json`).
 - **검증셋 도킹**: 활성 4개 + 디코이 1,000개로 도킹 단독 ROC-AUC 0.736 (`figures/fig11`).
+- **포켓 접촉 대조**: 최종 8개 전부가 올라파립 결정 구조와 같은 6가지 접촉을 만든다 (`figures/fig20`).
 
 ## 보고서에 반드시 함께 적는 한계
 
@@ -54,6 +74,10 @@ ChEMBL 37 전체 화합물에서 출발해, 계산 비용이 싼 모델부터 �
 3. 4b의 Vina와 Vinardo는 같은 계열이라 합의의 독립성이 원래 설계보다 약하다. GNINA CNN은 무료 Colab의 CUDA 버전 문제로 끝내 실행하지 못했다.
 4. 용해도 모델 3종이 서로 맞지 않는다 (ADMET-AI vs MPNN 상관 0.55). 기준점으로 삼을 승인약물이 없어 가장 약한 필터다.
 5. 최종 8개는 전부 프탈라지논 머리를 공유한다. 골격이 다양한 것이 아니라 공통 파마코포어를 유지하고 곁가지가 다르다.
+6. PARP2 선택성 지표는 **양성 대조군 검증에 실패했다.** 올라파립(−0.01)·탈라조파립(+0.07)은 맞지만
+   니라파립(+1.14)은 틀렸다(실제 PARP1 3.8 nM / PARP2 2.1 nM). 원인은 PARP2 학습셋 798개 중
+   691개(86.6%)가 PARP1 학습셋과 같은 분자라 두 모델이 독립적이지 않다는 것이다. 빼지 않고 남겼다.
+7. 7단계 생성 분자는 후속 후보로 올리지 않았다. 세 방법 모두 예측 활성이 라이브러리를 넘지 못했다.
 
 ## 재현 순서
 
@@ -86,8 +110,20 @@ python experiment/scripts/parse_poses.py
 python experiment/scripts/build_4a_table.py
 python experiment/scripts/build_4b_table.py
 
+# 5단계 — 포켓 접촉 분석
+python experiment/scripts/pocket_contacts.py
+
 # 6단계 — 최종 후보 선정
 python experiment/scripts/stage6_select.py
+
+# 7단계 — 구조 생성 세 가지 (REINVENT prior는 /mnt 외부에서 샘플링한 결과를 채점)
+python experiment/scripts/stage7_generated.py    # prior 샘플 채점
+python experiment/scripts/stage7_ga.py           # SELFIES GA
+python experiment/scripts/stage7_ga_check.py     # 보상 해킹 교차검증
+python experiment/scripts/stage7_rl_score.py     # 강화학습 결과 채점
+
+# 8단계 — PARP2 선택성 (검증 실패, 기록용)
+python experiment/scripts/parp2_selectivity.py
 
 # 그림 전체
 python experiment/scripts/make_figures.py
@@ -121,3 +157,7 @@ python experiment/scripts/make_figures.py
 | `references/outline.md` | 절 구성, 절별 글자 수 상한, 근거 URL 표 |
 | `references/figures.md` | 그림·표 번호, 경로, 캡션, 읽어낼 수치 |
 | `references/style.md` | 말투 한 벌, 금지 표현, 표기 고정 |
+
+따라 하는 순서는 [`REPORT_GUIDE.md`](REPORT_GUIDE.md)에 있다. 준비물, 올리는 순서,
+그대로 복사해 쓰는 첫 프롬프트, 결과 확인 7가지, 그리고 **증상별로 어느 skill 파일을
+고쳐야 하는지**를 표로 적어 뒀다.
