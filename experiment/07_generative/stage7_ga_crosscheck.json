@@ -1,0 +1,19 @@
+{
+  "ga": {
+    "lgbm_median": 8.919,
+    "rf_median": 7.885,
+    "knn_median": 8.539,
+    "sa_median": 4.75,
+    "sa_over_45": 79,
+    "n": 100
+  },
+  "seeds": {
+    "lgbm_median": 7.995,
+    "rf_median": 7.794,
+    "knn_median": 8.166,
+    "sa_median": 2.89,
+    "n": 8
+  },
+  "gap_lgbm_minus_rf": 1.034,
+  "note": "적합도로 쓴 LightGBM만 점수가 오르고 RF/k-NN은 따라오지 않으면 모델을 속인 것이다."
+}

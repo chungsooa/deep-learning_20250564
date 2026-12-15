@@ -1,0 +1,32 @@
+{
+  "source": "REINVENT 4 PubChem prior (reinvent_pubchem.prior, md5 75052d5e93b2470e9c6684d369704f5f)",
+  "note": "prior 기본 샘플링 100개 요청 → REINVENT가 무효 3개를 제거하고 97개 출력(sampling.log 근거). PARP1 목적함수 강화학습은 미실행.",
+  "n_raw": 100,
+  "n_valid_unique": 97,
+  "validity": 0.97,
+  "n_stage1_passed": 45,
+  "stage1_pass_rate": 0.4639,
+  "stage1_library_pass_rate": 0.4133,
+  "fail_counts": {
+    "brenk": 39,
+    "pains": 4,
+    "lipinski": 25,
+    "veber": 9
+  },
+  "pred_lgbm": {
+    "mean": 5.874,
+    "median": 5.841,
+    "max": 7.027,
+    "min": 4.313
+  },
+  "library_pred_lgbm": {
+    "mean": 6.192,
+    "median": 6.22,
+    "p99": 7.466,
+    "n": 1197731
+  },
+  "n_above_lib_p99": 0,
+  "n_pred_ge_7": 2,
+  "max_sim_active_median": 0.256,
+  "n_removed_by_reinvent": 3
+}

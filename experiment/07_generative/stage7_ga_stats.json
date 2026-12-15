@@ -1,0 +1,22 @@
+{
+  "method": "STONED-SELFIES 유전 알고리즘 (씨앗 = 6단계 최종 후보 8개, 적합도 = 2a LightGBM 예측 활성)",
+  "population": 100,
+  "generations": 40,
+  "children_per_parent": 8,
+  "n_unique_generated": 4096,
+  "n_passed_stage1": 4096,
+  "seconds": 68.1,
+  "seed_pred": {
+    "min": 7.159,
+    "max": 8.464,
+    "median": 8.038
+  },
+  "final_pred": {
+    "best": 9.299,
+    "median": 8.919
+  },
+  "n_above_library_p99": 100,
+  "n_novel_in_population": 100,
+  "novel_max_sim_active_median": 0.36,
+  "novel_below_085_sim": 100
+}

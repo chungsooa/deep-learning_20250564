@@ -388,12 +388,13 @@ Butina 군집이 갈린 것은 꼬리 쪽 치환기(트라이아졸로피라진,
 | `fig04_model_comparison.png` | `02_qsar/cv_results.json` | scaffold split LightGBM RMSE 0.646 / ρ 0.830 / AUC 0.912. **random split이 모든 지표에서 더 좋다 = 과대평가** |
 | `fig05_pred_vs_true.png` | `02_qsar/cv_predictions.npz` + `cv_results.json` | 세 모델 모두 평균 쪽으로 수축(regression to the mean). LightGBM이 가장 조밀하다 |
 | `fig06_wrong_target_model.png` | 프로젝트 초기 `rf_scores_all.csv` (BACE1용 RF) | 승인 약물 4종이 상위 26.7~72.7%. **음성 대조 — 검증 없이 모델을 믿으면 안 되는 이유** |
-| `fig07_library_scores.png` | `02_qsar/library_scores.csv`, `library_score_stats.json` | 같은 약물이 PARP1 모델에서는 상위 **0.004~0.057%**. fig06과 나란히 배치할 것 |
+| `fig07_library_scores.png` | `02_qsar/library_scores.csv`, `library_score_stats.json` | 같은 약물이 PARP1 모델에서는 상위 **0.004~0.037%** (LightGBM 기준). fig06과 나란히 배치할 것 |
 
 | `fig08_model_comparison_all.png` | `02_qsar/cv_results.json` + 2b 결과 | 모델 6종 ROC-AUC. **SVM 0.916이 1위, Chemprop 0.879·ChemBERTa 0.719가 하위** |
 | `fig09_admet_calibration.png` | `03_admet/admet_holdout_drugs.csv` | 승인 약물 4종이 일반 ADMET 기준 0.5를 넘는다 = 기준 보정의 근거 |
 | `fig15_solubility_crosscheck.png` | `03_admet/solubility_stats.json`, `solubility_crosscheck.csv` | 왼쪽: ESOL RMSE Delaney 1.10 / MLP 0.75 / MPNN 0.75 = 무거운 GNN이 안 이긴다. 오른쪽: ADMET-AI↔MPNN r = 0.55, 통과 판정 일치 66% = 용해도 필터의 불안정성 |
 | `fig16_cost_vs_performance.png` | `model_timing.md` (전부 실측) | 왼쪽: 분자당 비용 0.12 ms(규칙 필터) → 7.8 s(도킹) = 약 65,000배, 로그 눈금 막대. 오른쪽: 학습·교차검증 시간 vs ROC-AUC 산점도 — ChemBERTa-2 40.7분/0.719 vs SVM 64초/0.916. 단계 순서가 강제였다는 것과 비싼 모델이 이기지 않았다는 것을 한 장에 |
+| `fig17_generative.png` | `07_generative/stage7_stats.json`, `stage7_sampled_scored.csv` | 왼쪽: 1단계 통과율은 생성 46.4% vs 라이브러리 41.3%로 비슷하지만, 예측 활성 7.0 이상은 4.4% vs 7.2%로 오히려 짐. 오른쪽: 생성 45개 중 라이브러리 상위 1%(7.47)를 넘은 것이 0개 — 목적함수 없는 prior는 타겟 분자를 못 만든다 |
 | `fig13_final_candidates.png` | `06_final/final_candidates.csv` | 최종 후보 8개의 2D 구조와 지표. 전부 프탈라지논 머리 = PARP1 공통 파마코포어 |
 | `fig14_known_enrichment.png` | `06_final/stage6_stats.json` + 단계별 통과 파일 | 알려진 활성 분자 비율 0.38% → 87.5% (약 230배). **암기 효과가 섞여 있다는 단서를 반드시 함께 쓸 것** |
 | `fig12_rescoring_4b.png` | `04_docking/stage4b_results.csv`, `stage4b_stats.json` | 왼쪽: Vina↔Vinardo r = 0.84, 상위 120개 겹침 75% = 두 함수가 같은 계열이라는 한계. 오른쪽: 상위 120개 LE 평균 0.558 > 전체 0.524 = 크기 편향에 밀린 선별이 아님 |
@@ -440,3 +441,34 @@ Butina 군집이 갈린 것은 꼬리 쪽 치환기(트라이아졸로피라진,
 - 1b 규칙 필터는 분자당 0.12 ms, 4a 도킹은 분자당 7.8초 — **약 65,000배 차이**가 단계 순서를 강제했다.
 - ChemBERTa-2는 40.7분을 쓰고 AUC 0.719, SVM은 64초를 쓰고 0.916이었다. 비싼 모델이 이기지 않았다.
 - GPU가 없다는 제약이 GNINA를 실제로 탈락시켰고, 4b를 Vina·Vinardo 2종으로 바꿨다.
+
+## 07_generative — 7단계 구조 생성 (부분 실행)
+
+| 파일 | 내용 |
+| --- | --- |
+| `stage7_sampled_scored.csv` | prior 샘플링 분자 중 1단계 통과 45개. 물성·QED·예측 활성(LightGBM/RF)·학습셋 최대 유사도·라이브러리 백분위 |
+| `stage7_stats.json` | 유효성·고유성, 필터별 탈락 수, 예측 활성 분포, 라이브러리 기준선 대비 |
+
+사용한 모델: **REINVENT 4 PubChem prior** (`reinvent_pubchem.prior`, md5 `75052d5e93b2470e9c6684d369704f5f`,
+Zenodo 10.5281/zenodo.15641296, Apache 2.0). 공개 범용 prior이고 **PARP1용으로 미세조정된 모델이 아니다.**
+
+| 항목 | 값 |
+| --- | --- |
+| 요청 샘플 수 | 100개 (REINVENT가 무효 3개 제거 → 97개 출력) |
+| 유효 SMILES 비율 | 97.0% |
+| 고유 분자 | 97개 (중복 0) |
+| 1단계 필터 통과 | **45개 (46.4%)** — ChEMBL 라이브러리 통과율 41.3%와 비슷 |
+| 탈락 사유 | Brenk 39 / Lipinski 25 / Veber 9 / PAINS 4 (중복 집계) |
+| 예측 활성(LightGBM) 중앙값 | 5.84 (라이브러리 6.22) |
+| 예측 활성 7.0 이상 | 2개 (4.4%) — 라이브러리는 7.22% |
+| 라이브러리 상위 1%(7.47) 이상 | **0개** |
+| 학습셋 활성 분자와의 최대 유사도 중앙값 | 0.256 |
+
+**읽는 법**: 범용 prior는 약물스러운 분자를 잘 만든다(유효성 97%, 물성 필터 통과율이 ChEMBL과 대등).
+그러나 **PARP1 활성 예측에서는 라이브러리보다 오히려 못하다.** 목적함수가 없으면 생성 모델은
+"약물 같은 분자"를 만들 뿐 "이 타겟의 분자"를 만들지 못한다는 것을 숫자로 보여주는 결과다.
+→ 7단계의 본래 설계(PARP1 QSAR 점수를 보상으로 쓰는 강화학습)가 왜 필요한지의 직접 근거.
+
+**미실행**: 강화학습(staged learning) 단계. 이 컨테이너에서 REINVENT 4 실행 환경 설치가
+권한 때문에 막혔다. prior 샘플링 결과만 파이프라인에 재통과시킨 것이 위 표다. `fig17`
+
