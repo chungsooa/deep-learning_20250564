@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# 용량 때문에 제외한 중간 산출물 (README 참고)
+experiment/01_physchem/step1b_passed.csv
+experiment/02_qsar/library_scores.csv
+experiment/02_qsar/library_scores_arrays.npz

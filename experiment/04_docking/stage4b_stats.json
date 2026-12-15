@@ -1,0 +1,90 @@
+{
+ "n_rescored": 775,
+ "scoring_functions": [
+  "AutoDock Vina",
+  "Vinardo"
+ ],
+ "vinardo": {
+  "min": -11.884,
+  "median": -7.547,
+  "max": -4.056,
+  "mean": -7.782
+ },
+ "pearson_vina_vs_vinardo": 0.843,
+ "top120_overlap": 90,
+ "top120_overlap_pct": 75.0,
+ "stage4b_passed": 120,
+ "top10": [
+  {
+   "chembl_id": "CHEMBL5397203",
+   "vina": -14.428,
+   "vinardo": -11.884,
+   "ligand_efficiency": 0.5631,
+   "pred_pchembl": 8.63
+  },
+  {
+   "chembl_id": "CHEMBL3961901",
+   "vina": -14.353,
+   "vinardo": -11.497,
+   "ligand_efficiency": 0.5602,
+   "pred_pchembl": 8.213
+  },
+  {
+   "chembl_id": "CHEMBL3907010",
+   "vina": -14.209,
+   "vinardo": -11.534,
+   "ligand_efficiency": 0.5546,
+   "pred_pchembl": 8.221
+  },
+  {
+   "chembl_id": "CHEMBL3981049",
+   "vina": -14.239,
+   "vinardo": -10.908,
+   "ligand_efficiency": 0.5557,
+   "pred_pchembl": 7.518
+  },
+  {
+   "chembl_id": "CHEMBL3951799",
+   "vina": -14.038,
+   "vinardo": -11.176,
+   "ligand_efficiency": 0.564,
+   "pred_pchembl": 8.246
+  },
+  {
+   "chembl_id": "CHEMBL5198673",
+   "vina": -14.036,
+   "vinardo": -11.37,
+   "ligand_efficiency": 0.5992,
+   "pred_pchembl": 8.028
+  },
+  {
+   "chembl_id": "CHEMBL3892324",
+   "vina": -14.042,
+   "vinardo": -10.998,
+   "ligand_efficiency": 0.5994,
+   "pred_pchembl": 8.838
+  },
+  {
+   "chembl_id": "CHEMBL3936209",
+   "vina": -14.199,
+   "vinardo": -10.868,
+   "ligand_efficiency": 0.5542,
+   "pred_pchembl": 7.384
+  },
+  {
+   "chembl_id": "CHEMBL5903430",
+   "vina": -13.849,
+   "vinardo": -11.147,
+   "ligand_efficiency": 0.5255,
+   "pred_pchembl": 8.158
+  },
+  {
+   "chembl_id": "CHEMBL381382",
+   "vina": -13.793,
+   "vinardo": -10.996,
+   "ligand_efficiency": 0.5542,
+   "pred_pchembl": 7.945
+  }
+ ],
+ "gnina_note": "GNINA CNN은 무료 Colab에서 실행 불가. Colab이 CUDA 13으로 올라가며 CUDA 12.9부터 삭제된 libnvToolsExt.so.1을 GNINA 1.3 바이너리가 요구함. 따라서 4b는 Vina/Vinardo 2종 합의로 수행했고 4c(GNINA 재도킹)는 미실행."
+}

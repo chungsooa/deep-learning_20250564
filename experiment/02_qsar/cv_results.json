@@ -1,0 +1,88 @@
+{
+  "results": {
+    "scaffold/lgbm_ecfp4": {
+      "rmse": 0.6462479841087052,
+      "mae": 0.4669293376666403,
+      "spearman": 0.8303971359511714,
+      "r2": 0.6696819118157967,
+      "roc_auc": 0.9115685358097192,
+      "seconds": 6.3
+    },
+    "scaffold/rf_desc": {
+      "rmse": 0.7068762890571043,
+      "mae": 0.5286845848138093,
+      "spearman": 0.8068171265031743,
+      "r2": 0.6047965001110134,
+      "roc_auc": 0.9035348444977293,
+      "seconds": 4.8
+    },
+    "scaffold/knn_tanimoto": {
+      "rmse": 0.7025905816209274,
+      "mae": 0.4962137812222168,
+      "spearman": 0.8050875064398182,
+      "r2": 0.6095741172763847,
+      "roc_auc": 0.895915487233675,
+      "seconds": 4.5
+    },
+    "random/lgbm_ecfp4": {
+      "rmse": 0.6004080927351295,
+      "mae": 0.41965900377258714,
+      "spearman": 0.8536845603459704,
+      "r2": 0.7148804294593254,
+      "roc_auc": 0.9223919205876674,
+      "seconds": 6.9
+    },
+    "random/rf_desc": {
+      "rmse": 0.6463848296745945,
+      "mae": 0.47005858649842336,
+      "spearman": 0.8403287021829641,
+      "r2": 0.6695420046819296,
+      "roc_auc": 0.9201058695630087,
+      "seconds": 4.8
+    },
+    "random/knn_tanimoto": {
+      "rmse": 0.6190698895904481,
+      "mae": 0.4282184713650002,
+      "spearman": 0.8430823587140163,
+      "r2": 0.6968808907736941,
+      "roc_auc": 0.9153751663737134,
+      "seconds": 5.9
+    }
+  },
+  "n_molecules": 4567,
+  "n_scaffolds": 2050,
+  "holdout_predictions": [
+    {
+      "drug": "니라파립",
+      "molecule_chembl_id": "CHEMBL1094636",
+      "true_pchembl": 7.79,
+      "lgbm_ecfp4": 8.528,
+      "rf_desc": 8.462,
+      "knn_tanimoto": 8.43
+    },
+    {
+      "drug": "루카파립",
+      "molecule_chembl_id": "CHEMBL1173055",
+      "true_pchembl": 8.7,
+      "lgbm_ecfp4": 8.998,
+      "rf_desc": 8.109,
+      "knn_tanimoto": 8.804
+    },
+    {
+      "drug": "탈라조파립",
+      "molecule_chembl_id": "CHEMBL3137320",
+      "true_pchembl": 9.15,
+      "lgbm_ecfp4": 8.385,
+      "rf_desc": 8.294,
+      "knn_tanimoto": 8.344
+    },
+    {
+      "drug": "올라파립",
+      "molecule_chembl_id": "CHEMBL521686",
+      "true_pchembl": 8.3,
+      "lgbm_ecfp4": 8.409,
+      "rf_desc": 8.205,
+      "knn_tanimoto": 8.069
+    }
+  ]
+}

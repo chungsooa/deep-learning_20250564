@@ -1,0 +1,18 @@
+{
+  "status": "통과",
+  "executed_by": "공주 (Google Colab)",
+  "date": "2026-12-14",
+  "receptor": "PDB 7KK4 체인 A (09L·결정수·이온 제거)",
+  "ligand": "09L (올라파립, 공결정 리간드)",
+  "grid_center": {"x": -9.294, "y": 6.13, "z": 26.348},
+  "box_size_angstrom": 24,
+  "exhaustiveness": 16,
+  "num_modes": 10,
+  "software": "AutoDock Vina v1.2.5",
+  "top_pose_affinity_kcal_per_mol": -13.48,
+  "top_pose_rmsd_angstrom": 1.25,
+  "all_pose_rmsd_angstrom": [1.25, 2.68, 3.46, 9.29, 3.34, 4.09, 4.61, 4.04, 7.94, 9.22],
+  "criterion": "최상위 포즈 heavy-atom RMSD < 2.0 Å",
+  "interpretation": "포켓 중심과 박스 설정이 올바르다. 이 설정으로 나온 도킹 점수는 보고서에 쓸 수 있다.",
+  "pose_affinities_kcal_per_mol": [-13.48, -12.89, -11.92, -11.71, -11.54, -11.37, -11.06, -10.98, -10.88, -10.86]
+}

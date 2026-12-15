@@ -1,0 +1,5 @@
+drug,chembl_id,MW,logP,HBD,HBA,TPSA,RotB,PAINS_pass,Brenk_pass,element_pass,all_pass
+올라파립,CHEMBL521686,434.5,2.35,1,4,86.4,4,True,True,True,True
+니라파립,CHEMBL1094636,320.4,2.59,2,3,72.9,3,True,True,True,True
+루카파립,CHEMBL1173055,323.4,2.98,3,2,56.9,3,True,True,True,True
+탈라조파립,CHEMBL3137320,380.4,2.63,2,5,88.5,2,True,True,True,True

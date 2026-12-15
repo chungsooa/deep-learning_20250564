@@ -1,0 +1,103 @@
+{
+ "n_ligands": 775,
+ "vina_best_min": -14.428,
+ "vina_best_max": -6.658,
+ "mean": -10.801,
+ "median": -10.617,
+ "sd": 1.591,
+ "percentiles": {
+  "1": -14.063,
+  "5": -13.481,
+  "25": -12.069,
+  "50": -10.617,
+  "75": -9.581,
+  "95": -8.338
+ },
+ "olaparib_redock_reference": -13.48,
+ "n_better_than_olaparib": 38,
+ "n_le_minus12": 203,
+ "n_le_minus11": 330,
+ "n_le_minus10": 501,
+ "top20": [
+  {
+   "chembl_id": "CHEMBL5397203",
+   "vina_best": -14.428
+  },
+  {
+   "chembl_id": "CHEMBL3961901",
+   "vina_best": -14.353
+  },
+  {
+   "chembl_id": "CHEMBL3981049",
+   "vina_best": -14.239
+  },
+  {
+   "chembl_id": "CHEMBL3907010",
+   "vina_best": -14.209
+  },
+  {
+   "chembl_id": "CHEMBL3936209",
+   "vina_best": -14.199
+  },
+  {
+   "chembl_id": "CHEMBL3943929",
+   "vina_best": -14.152
+  },
+  {
+   "chembl_id": "CHEMBL3891936",
+   "vina_best": -14.128
+  },
+  {
+   "chembl_id": "CHEMBL3892324",
+   "vina_best": -14.042
+  },
+  {
+   "chembl_id": "CHEMBL3951799",
+   "vina_best": -14.038
+  },
+  {
+   "chembl_id": "CHEMBL5198673",
+   "vina_best": -14.036
+  },
+  {
+   "chembl_id": "CHEMBL3740114",
+   "vina_best": -14.033
+  },
+  {
+   "chembl_id": "CHEMBL494721",
+   "vina_best": -13.906
+  },
+  {
+   "chembl_id": "CHEMBL4109341",
+   "vina_best": -13.898
+  },
+  {
+   "chembl_id": "CHEMBL3984269",
+   "vina_best": -13.881
+  },
+  {
+   "chembl_id": "CHEMBL5903430",
+   "vina_best": -13.849
+  },
+  {
+   "chembl_id": "CHEMBL3935119",
+   "vina_best": -13.797
+  },
+  {
+   "chembl_id": "CHEMBL4167044",
+   "vina_best": -13.794
+  },
+  {
+   "chembl_id": "CHEMBL381382",
+   "vina_best": -13.793
+  },
+  {
+   "chembl_id": "CHEMBL5421957",
+   "vina_best": -13.765
+  },
+  {
+   "chembl_id": "CHEMBL5423072",
+   "vina_best": -13.738
+  }
+ ]
+}

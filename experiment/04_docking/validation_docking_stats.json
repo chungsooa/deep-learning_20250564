@@ -1,0 +1,100 @@
+{
+ "n_total": 1003,
+ "n_actives": 4,
+ "n_decoys": 999,
+ "EF1pct": {
+  "top_n": 10,
+  "hits": 1,
+  "EF": 25.08
+ },
+ "EF5pct": {
+  "top_n": 50,
+  "hits": 2,
+  "EF": 10.03
+ },
+ "EF10pct": {
+  "top_n": 100,
+  "hits": 2,
+  "EF": 5.02
+ },
+ "roc_auc": 0.7355,
+ "actives": [
+  {
+   "chembl_id": "CHEMBL521686",
+   "rank": 1,
+   "percentile": 0.1,
+   "vina_best": -13.163
+  },
+  {
+   "chembl_id": "CHEMBL3137320",
+   "rank": 32,
+   "percentile": 3.19,
+   "vina_best": -11.249
+  },
+  {
+   "chembl_id": "CHEMBL1094636",
+   "rank": 231,
+   "percentile": 23.031,
+   "vina_best": -10.109
+  },
+  {
+   "chembl_id": "CHEMBL1173055",
+   "rank": 803,
+   "percentile": 80.06,
+   "vina_best": -7.986
+  }
+ ],
+ "decoy_score_median": -9.181,
+ "top10": [
+  {
+   "chembl_id": "CHEMBL521686",
+   "label": "active",
+   "vina_best": -13.163
+  },
+  {
+   "chembl_id": "CHEMBL3195141",
+   "label": "decoy",
+   "vina_best": -12.431
+  },
+  {
+   "chembl_id": "CHEMBL3338871",
+   "label": "decoy",
+   "vina_best": -11.954
+  },
+  {
+   "chembl_id": "CHEMBL5937753",
+   "label": "decoy",
+   "vina_best": -11.855
+  },
+  {
+   "chembl_id": "CHEMBL1516159",
+   "label": "decoy",
+   "vina_best": -11.842
+  },
+  {
+   "chembl_id": "CHEMBL5791580",
+   "label": "decoy",
+   "vina_best": -11.818
+  },
+  {
+   "chembl_id": "CHEMBL5865591",
+   "label": "decoy",
+   "vina_best": -11.811
+  },
+  {
+   "chembl_id": "CHEMBL3692174",
+   "label": "decoy",
+   "vina_best": -11.752
+  },
+  {
+   "chembl_id": "CHEMBL4591054",
+   "label": "decoy",
+   "vina_best": -11.734
+  },
+  {
+   "chembl_id": "CHEMBL589545",
+   "label": "decoy",
+   "vina_best": -11.615
+  }
+ ]
+}

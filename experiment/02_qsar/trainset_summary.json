@@ -1,0 +1,22 @@
+{
+  "source_rows_skipped": {
+    "not_binding": 10
+  },
+  "unique_molecules": 4571,
+  "trainset": 4567,
+  "holdout_drugs": 4,
+  "active_cutoff_pchembl": 7.0,
+  "n_active": 2829,
+  "n_inactive": 1742,
+  "molecules_with_repeat_measurements": 761,
+  "spread_median": 0.3,
+  "spread_p90": 2.03,
+  "spread_max": 5.2,
+  "standard_type_counts": {
+    "IC50": 3463,
+    "EC50": 352,
+    "Kd": 122,
+    "Ki": 1064,
+    "ED50": 2
+  }
+}

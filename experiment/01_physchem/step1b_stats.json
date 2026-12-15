@@ -1,0 +1,12 @@
+{
+  "total": 1806700,
+  "unparsed": 0,
+  "rotb": 29121,
+  "brenk": 603859,
+  "element": 14905,
+  "passed": 1197731,
+  "elapsed_sec": 224.4,
+  "molecules_per_sec": 8052.1,
+  "workers": 4,
+  "pass_rate": 66.29
+}

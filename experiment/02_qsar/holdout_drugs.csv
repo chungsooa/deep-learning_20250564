@@ -1,0 +1,5 @@
+molecule_chembl_id,smiles,pchembl,n_measurements,spread,types,is_active,holdout
+CHEMBL1094636,NC(=O)c1cccc2cn(-c3ccc([C@@H]4CCCNC4)cc3)nc12,7.79,27,4.49,EC50|IC50|Kd|Ki,1,니라파립
+CHEMBL1173055,CNCc1ccc(-c2[nH]c3cc(F)cc4c3c2CCNC4=O)cc1,8.7,38,2.63,EC50|IC50|Kd|Ki,1,루카파립
+CHEMBL3137320,Cn1ncnc1[C@H]1c2n[nH]c(=O)c3cc(F)cc(c23)N[C@@H]1c1ccc(F)cc1,9.15,25,2.83,EC50|IC50|Kd|Ki,1,탈라조파립
+CHEMBL521686,O=C(c1cc(Cc2n[nH]c(=O)c3ccccc23)ccc1F)N1CCN(C(=O)C2CC2)CC1,8.3,124,5.2,EC50|IC50|Kd|Ki,1,올라파립

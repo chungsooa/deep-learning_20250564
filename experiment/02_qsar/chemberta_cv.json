@@ -1,0 +1,30 @@
+{
+  "rmse": 1.023702149397894,
+  "mae": 0.8044078449068013,
+  "spearman": 0.45806599052264246,
+  "r2": 0.17113999560321314,
+  "roc_auc": 0.7192740517968361,
+  "minutes": 40.7,
+  "holdout": [
+    {
+      "drug": "니라파립",
+      "true_pchembl": 7.79,
+      "chemberta2": 8.026
+    },
+    {
+      "drug": "루카파립",
+      "true_pchembl": 8.7,
+      "chemberta2": 8.015
+    },
+    {
+      "drug": "탈라조파립",
+      "true_pchembl": 9.15,
+      "chemberta2": 8.043
+    },
+    {
+      "drug": "올라파립",
+      "true_pchembl": 8.3,
+      "chemberta2": 8.103
+    }
+  ]
+}

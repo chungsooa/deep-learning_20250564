@@ -1,0 +1,45 @@
+{
+  "input": 2129,
+  "passed": 775,
+  "pass_rate_pct": 36.4,
+  "checks": {
+    "hERG": {
+      "column": "hERG",
+      "failed": 747
+    },
+    "AMES": {
+      "column": "AMES",
+      "failed": 122
+    },
+    "CYP3A4": {
+      "column": "CYP3A4_Veith",
+      "failed": 418
+    },
+    "CYP2D6": {
+      "column": "CYP2D6_Veith",
+      "failed": 131
+    },
+    "logS": {
+      "column": "Solubility_AqSolDB",
+      "failed": 550
+    },
+    "logP": {
+      "column": "Lipophilicity_AstraZeneca",
+      "failed": 77
+    },
+    "Caco2": {
+      "column": "Caco2_Wang",
+      "threshold": -5.5,
+      "failed": 188
+    }
+  },
+  "fail_counts": {
+    "hERG": 747,
+    "AMES": 122,
+    "CYP3A4": 418,
+    "CYP2D6": 131,
+    "logS": 550,
+    "logP": 77,
+    "Caco2": 188
+  }
+}

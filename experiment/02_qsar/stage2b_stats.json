@@ -1,0 +1,20 @@
+{
+  "models": [
+    "chemprop",
+    "svm_rbf"
+  ],
+  "excluded": {
+    "chemberta2": {
+      "reason": "교차검증 ROC-AUC 0.719 (<0.85 기준), 예측이 평균으로 수축",
+      "cv_roc_auc": 0.719
+    }
+  },
+  "top_frac": 0.15,
+  "min_agree": 2,
+  "cutoffs": {
+    "chemprop": 7.39542454,
+    "svm_rbf": 7.215089999999999
+  },
+  "input": 26175,
+  "passed": 2129
+}

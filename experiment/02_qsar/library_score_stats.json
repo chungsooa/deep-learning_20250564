@@ -1,0 +1,63 @@
+{
+  "n_scored": 1197731,
+  "cutoffs": {
+    "lgbm": 7.098,
+    "rf": 7.2175,
+    "knn": 8.0116
+  },
+  "pass_union_top5pct": 149382,
+  "pass_two_of_three": 26175,
+  "pass_all_three": 4144,
+  "lgbm_percentiles": {
+    "50": 6.22,
+    "90": 6.905,
+    "99": 7.466,
+    "99.9": 8.025
+  },
+  "holdout_drug_ranks": [
+    {
+      "drug": "올라파립",
+      "chembl_id": "CHEMBL521686",
+      "lgbm": 8.409,
+      "lgbm_top_pct": 0.0347,
+      "rf": 8.205,
+      "rf_top_pct": 0.0446,
+      "knn": 8.069,
+      "knn_top_pct": 4.1855,
+      "max_train_sim": 0.947
+    },
+    {
+      "drug": "니라파립",
+      "chembl_id": "CHEMBL1094636",
+      "lgbm": 8.528,
+      "lgbm_top_pct": 0.0245,
+      "rf": 8.462,
+      "rf_top_pct": 0.0213,
+      "knn": 8.43,
+      "knn_top_pct": 0.9856,
+      "max_train_sim": 1.0
+    },
+    {
+      "drug": "루카파립",
+      "chembl_id": "CHEMBL1173055",
+      "lgbm": 8.998,
+      "lgbm_top_pct": 0.0044,
+      "rf": 8.109,
+      "rf_top_pct": 0.0573,
+      "knn": 8.804,
+      "knn_top_pct": 0.1327,
+      "max_train_sim": 0.904
+    },
+    {
+      "drug": "탈라조파립",
+      "chembl_id": "CHEMBL3137320",
+      "lgbm": 8.385,
+      "lgbm_top_pct": 0.0368,
+      "rf": 8.294,
+      "rf_top_pct": 0.0331,
+      "knn": 8.344,
+      "knn_top_pct": 1.4634,
+      "max_train_sim": 1.0
+    }
+  ]
+}

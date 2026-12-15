@@ -1,0 +1,41 @@
+{
+ "n": 2129,
+ "rmse_esol_test": {
+  "MLP(RDKit 6특성)": 0.754,
+  "MPNN(Chemprop)": 0.751,
+  "Delaney 경험식": 1.099
+ },
+ "train_seconds": {
+  "MLP 5-fold CV": 3.3,
+  "MLP 최종학습": 1.0,
+  "MPNN 40에폭 학습": 26.0,
+  "MPNN 2,129개 추론": 7.8
+ },
+ "pearson": {
+  "ADMET-AI vs MLP": 0.579,
+  "ADMET-AI vs MPNN": 0.55,
+  "ADMET-AI vs Delaney": 0.636,
+  "MLP vs MPNN": 0.691
+ },
+ "mean_logS": {
+  "ADMET-AI": -4.365,
+  "MLP": -4.284,
+  "MPNN": -5.101,
+  "Delaney": -4.249
+ },
+ "n_below_-5": {
+  "ADMET-AI": 550,
+  "MLP": 306,
+  "MPNN": 1105,
+  "Delaney": 410
+ },
+ "filter_agreement_pct": {
+  "ADMET-AI vs MLP": 75.6,
+  "ADMET-AI vs MPNN": 65.6,
+  "MLP vs MPNN": 60.2
+ },
+ "3단계 통과 775개 중 다른 모델이 logS<-5로 보는 수": {
+  "MLP": 32,
+  "MPNN": 207
+ }
+}
