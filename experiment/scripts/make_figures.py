@@ -175,8 +175,9 @@ def fig_rf_failure(ranks, out):
     for yi, v in zip(y, pct):
         ax.text(v + 1.5, yi, f'상위 {v:.1f}%', va='center', fontsize=8.5, color=INK)
     ax.axvline(0.1, color=C1, lw=1.4, zorder=4)
-    ax.text(1.2, len(names) - 0.35, '쓸 만한 모델이라면 여기(상위 0.1%)', color=C1, fontsize=8)
+    ax.text(1.2, len(names) - 0.3, '쓸 만한 모델이라면 여기(상위 0.1%)', color=C1, fontsize=8, va='center')
     ax.set_yticks(y, names)
+    ax.set_ylim(-0.5, len(names) - 0.05)  # 표지 글자가 제목과 겹치지 않게 위쪽 여백 확보
     ax.set_xlim(0, 100)
     ax.set_xlabel('180만 개 중 백분위 순위 (낮을수록 좋음)')
     ax.set_title('타겟이 다른 모델을 적용했을 때 승인 약물의 순위', loc='left')
