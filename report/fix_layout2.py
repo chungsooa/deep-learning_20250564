@@ -6,7 +6,7 @@ def rep(old, new, count=1):
     src = src.replace(old, new)
 
 # 1. 개인·환경 표현 제거
-rep("| 7단계 생성 | 컨테이너에서 REINVENT 4 강화학습 | 공주 님 컴퓨터 CPU에서 실행 + prior 샘플링·GA 대조 실험 | 컨테이너는 실행 환경 설치가 권한에 막힘 |",
+rep("| 7단계 생성 | 컨테이너에서 REINVENT 4 강화학습 | 사용자 컴퓨터 CPU에서 실행 + prior 샘플링·GA 대조 실험 | 컨테이너는 실행 환경 설치가 권한에 막힘 |",
     "| 7단계 생성 | 4코어 CPU 서버에서 REINVENT 4 강화학습 | 로컬 노트북 CPU에서 실행 + prior 샘플링·GA 대조 실험 | 4코어 CPU 서버는 실행 환경 설치가 권한에 막힘 |")
 rep("하드웨어는 노트북(Intel Core Ultra 5 226V 8코어, RAM 16 GB, NVIDIA GPU 없음), 컨테이너 4코어, Colab 무료 T4다.",
     "하드웨어는 노트북(Intel Core Ultra 5 226V 8코어, RAM 16 GB, NVIDIA GPU 없음), 4코어 CPU 서버, Colab 무료 T4다.")

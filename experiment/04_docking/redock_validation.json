@@ -1,6 +1,6 @@
 {
   "status": "통과",
-  "executed_by": "공주 (Google Colab)",
+  "executed_by": "로컬 사용자 (Google Colab)",
   "date": "2026-12-14",
   "receptor": "PDB 7KK4 체인 A (09L·결정수·이온 제거)",
   "ligand": "09L (올라파립, 공결정 리간드)",
