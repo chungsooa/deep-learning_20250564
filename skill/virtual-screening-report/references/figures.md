@@ -23,7 +23,7 @@
 
 | 번호 | 파일 | 캡션에 쓸 결론 | 출처 | 본문에 쓸 수치 |
 | --- | --- | --- | --- | --- |
-| 그림 1 | `fig01_funnel.png` | 290만 개가 단계마다 자릿수씩 줄어 120개가 됐다 | `01_physchem/step1b_stats.json`, `02_qsar/stage2b_stats.json`, `03_admet/stage3_stats.json`, `04_docking/stage4b_stats.json` | 2,897,819 → 1a 1,806,700(62.3%) → 1b 1,197,731(41.3%) → 2a 26,175(2.19%) → 2b 2,129 → 3단계 775 → 4b 120 → 6단계 8. **전부 실측값이다. 설계 예상치는 2026-12-16에 그림에서 뺐다** |
+| 그림 1 | `fig01_funnel.png` | 290만 개가 단계마다 자릿수씩 줄어 120개가 됐다 | `01_physchem/step1b_stats.json`, `02_qsar/stage2b_stats.json`, `03_admet/stage3_stats.json`, `04_docking/stage4b_stats.json` | 2,897,819 → 1a 1,806,700(62.3%) → 1b 1,197,731(41.3%) → 2a 26,175(2.19%) → 2b 2,129 → 3단계 775 → 4b 120 → 6단계 8. **전부 실측값이다. 예상치 구간은 그림에서 뺐으므로 캡션에 '이 뒤는 예상치'라고 쓰지 않는다** |
 | 그림 2 | `fig02_filter_attrition.png` | Brenk 경보 하나가 전체의 1/3을 잘라낸다 | `01_physchem/step1b_stats.json` | **조건별 위반 수(중복 포함)**: Brenk 603,859(33.4%), 회전결합>10 29,121(1.6%), 허용 원소 외 14,905(0.8%). 세 수의 합 647,885는 실제 탈락 608,969와 다르다. 한 분자가 여러 조건에 겹쳐 걸리기 때문이다 |
 | 그림 3 | `fig03_property_distributions.png` | 승인 약물 4종이 분포 중앙 부근에 있어 필터가 정답을 버리지 않는다 | `01_physchem/step1b_passed.csv`, `drug_filter_check.csv` | 승인 약물 4종 전원 1단계 통과 |
 | 그림 4 | `fig04_model_comparison.png` | random split이 모든 지표에서 더 좋게 나와 성능을 과대평가한다 | `02_qsar/cv_results.json` | LightGBM scaffold RMSE 0.646 / ρ 0.830 / AUC 0.912, random RMSE 0.600. Murcko 골격 2,050종 |
@@ -228,39 +228,25 @@ PARP2 선택성 모델 자체는 scaffold CV ROC-AUC 0.940이었다. 그런데 �
 
 ## 그림 번호 매기는 법
 
-**보고서 안의 그림 번호는 본문에 나오는 순서대로 1번부터 다시 매긴다.**
-`experiment/figures/`의 파일 번호를 그대로 쓰지 않는다. 파일 번호는 만든 순서여서,
-그대로 쓰면 보고서에서 1 → 8 → 16 → 2처럼 뒤섞이고 읽는 사람이 앞뒤를 못 찾는다.
+**보고서의 그림 번호는 `experiment/figures/`의 파일 번호를 그대로 쓴다.**
+`fig08_model_comparison_all.png`는 보고서에서도 **그림 8**이다. 등장 순서대로 다시 매기지 않는다.
+번호를 다시 매기면 manifest·실험 폴더·스크립트와 어긋나 재현할 때 어느 그림인지 찾지 못한다.
 
-- 본문에서는 **보고서 번호**로만 부른다(`그림 3`).
-- 어느 파일을 넣을지는 아래 대조표로 찾는다. 캡션에는 파일 이름을 적지 않는다.
-- 이 문서 위쪽 표는 **파일 번호** 기준이다. 캡션 문구와 수치는 거기서 가져오고,
-  번호만 대조표의 보고서 번호로 바꿔 쓴다.
+본문에서 그림이 1 → 8 → 16 → 2 순서로 나오는 것은 **정상이다.** 대신 본문에서 그림을 부를 때
+결론을 같은 문장에 적어, 번호를 따라가지 않아도 뜻이 통하게 한다.
 
-### 대조표 (보고서 번호 ← 파일)
+### 절별로 들어가는 그림
 
-| 보고서 번호 | 파일 | 들어가는 절 |
-| --- | --- | --- |
-| 그림 1 | `fig01_funnel.png` | 2절 |
-| 그림 2 | `fig08_model_comparison_all.png` | 2절 |
-| 그림 3 | `fig16_cost_vs_performance.png` | 2절 |
-| 그림 4 | `fig02_filter_attrition.png` | 3절 |
-| 그림 5 | `fig04_model_comparison.png` | 4절 |
-| 그림 6 | `fig09_admet_calibration.png` | 5절 |
-| 그림 7 | `fig15_solubility_crosscheck.png` | 5절 |
-| 그림 8 | `fig10_docking_4a.png` | 6절 |
-| 그림 9 | `fig12_rescoring_4b.png` | 6절 |
-| 그림 10 | `fig06_wrong_target_model.png` | 7절 (그림 11과 같은 쪽에 나란히) |
-| 그림 11 | `fig07_library_scores.png` | 7절 (그림 10과 같은 쪽에 나란히) |
-| 그림 12 | `fig11_docking_validation.png` | 7절 |
-| 그림 13 | `fig14_known_enrichment.png` | 7절 |
-| 그림 14 | `fig13_final_candidates.png` | 8절 |
-| 그림 15 | `fig20_pocket_contacts.png` | 8절 |
-| 그림 16 | `fig17_generative.png` | 9절 |
-| 그림 17 | `fig18_ga_reward_hacking.png` | 9절 |
-| 그림 18 | `fig19_rl_generation.png` | 9절 |
-| 그림 19 | `fig21_parp2_selectivity.png` | 부록 A |
+| 절 | 그림 |
+| --- | --- |
+| 2절 | 그림 1, 그림 8, 그림 16 |
+| 3절 | 그림 2 |
+| 4절 | 그림 4 |
+| 5절 | 그림 9, 그림 15 |
+| 6절 | 그림 10, 그림 12 |
+| 7절 | 그림 6과 그림 7(같은 쪽에 나란히), 그림 11, 그림 14 |
+| 8절 | 그림 13, 그림 20 |
+| 9절 | 그림 17, 그림 18, 그림 19 |
+| 부록 A | 그림 21 |
 
-`fig03_property_distributions.png`와 `fig05_pred_vs_true.png`는 분량이 남을 때만 넣는다.
-넣으면 그 자리부터 뒤 번호를 한 칸씩 밀어 다시 매긴다.
-
+그림 3(`fig03_property_distributions.png`)과 그림 5(`fig05_pred_vs_true.png`)는 분량이 남을 때만 넣는다.

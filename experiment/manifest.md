@@ -219,6 +219,9 @@ CYP2D6 131 · AMES 122 · logP 77
 
 ### 4a 포즈 생성 — 완료 (2026-12-15, 로컬 Windows 노트북)
 
+**4a 본도킹은 exhaustiveness 8 · num_modes 5다**(`run_docking_windows.py` 기본값, RUN_GUIDE의 명령에 인자를 주지 않는다).
+재도킹 검증의 16 / 10과 다르므로 섞어 적지 말 것.
+
 775개 전부 성공. 결과 `04_docking/stage4a_results.csv`, 요약 `stage4a_stats.json`.
 점수는 포즈 파일(PDBQT)의 `REMARK VINA RESULT`에서 읽었다.
 
