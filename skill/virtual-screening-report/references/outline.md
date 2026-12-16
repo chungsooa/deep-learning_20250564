@@ -186,6 +186,9 @@ UniProt P09874 · ChEMBL CHEMBL3105 · PDB 7KK4 · 해상도 1.96 Å · 공결�
 | 4b | Vinardo | 경험적 스코어링 함수 | 결합에너지 | PDBQT | 1.5초/분자 | 실행 | Vina와 r=0.843, 상위 120개 75% 겹침 |
 | 4c | GNINA CNN | CNN 기반 스코어링 | 결합에너지 | PDBQT | — | 실행 불가 | 무료 Colab이 CUDA 13으로 올라가 libnvToolsExt.so.1이 사라짐 |
 
+**0.85가 두 군데 나오는데 서로 다른 값이다.** 표 2의 0.85는 2b에 넣을 모델의 ROC-AUC 하한이고
+(ChemBERTa-2가 0.719로 미달), 8절의 0.85는 최종 선정의 학습셋 유사도 상한이다. 섞어 쓰지 않는다.
+
 **2a 합의는 LightGBM·RandomForest·k-NN 세 종이다.** 어느 것도 2a에서 빠지지 않았다.
 9절의 "적합도로 쓰지 않은 RandomForest"는 7단계 유전 알고리즘 이야기이지 2a와 무관하다.
 
