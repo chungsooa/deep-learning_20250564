@@ -16,6 +16,7 @@ plt.rcParams.update({
     'font.family': 'NanumGothic', 'axes.unicode_minus': False,
 })
 
+# 개수는 02_qsar/trainset.csv와 각 단계 통과 목록의 교집합을 직접 센 값 (2026-12-16 재검증)
 stages = [('1단계\n1,197,731', 4567, 1197731),
           ('2a\n26,175', 1742, 26175),
           ('2b\n2,129', 1453, 2129),
@@ -34,9 +35,9 @@ ax.axhline(base, color=INK2, lw=1.1, ls='--', zorder=4)
 ax.annotate(f'출발선 {base:.2f}%', xy=(len(stages) - 0.45, base), xytext=(0, 5),
             textcoords='offset points', ha='right', fontsize=8, color=INK2)
 ax.set_xticks(x); ax.set_xticklabels([s for s, _, _ in stages])
-ax.set_ylabel('알려진 PARP1 활성 분자의 비율')
+ax.set_ylabel('2a 학습에 쓴 PARP1 분자의 비율')
 ax.set_ylim(0, 100)
-ax.set_title('단계가 진행될수록 알려진 활성 분자가 모인다 (약 230배 농축)', loc='left', fontsize=9.5)
+ax.set_title('단계가 진행될수록 학습에 쓴 분자가 모인다 (약 230배 농축)', loc='left', fontsize=9.5)
 ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
 ax.grid(axis='y', color=GRID, lw=0.6, alpha=0.7); ax.set_axisbelow(True)
 fig.tight_layout()

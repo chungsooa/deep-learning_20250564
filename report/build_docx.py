@@ -9,7 +9,7 @@ from docx.oxml import OxmlElement
 SRC, OUT = sys.argv[1], sys.argv[2]
 FIG = '/mnt/project-files/experiment/figures/'
 FONT = '맑은 고딕'
-BODY, CAP, TAB = 11, 9, 8.5
+BODY, CAP, TAB, TAB_WIDE = 11, 9, 8.5, 7.5
 lines = open(SRC, encoding='utf-8').read().split('\n')
 
 doc = Document()
@@ -53,7 +53,7 @@ def caption(cell_or_doc, caplines):
 def figfile(n):
     return glob.glob(FIG + f'fig{int(n):02d}_*.png')[0]
 
-WIDTH = {2: 11, 6: 8.3, 7: 8.3, 9: 11, 13: 12, 14: 11}
+WIDTH = {2: 11, 6: 8.3, 7: 8.3, 9: 11, 13: 12, 14: 11, 21: 15}
 def picture(container, n, width):
     p = container.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(2); p.paragraph_format.keep_with_next = True
@@ -70,13 +70,13 @@ def table(rows):
     t = doc.add_table(rows=len(rows), cols=ncol); t.style = 'Table Grid'
     t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
     # 열 너비: 열별 최대 글자 수 비율(최소·최대 제한)
-    L = [max(min(len(r[j]), 34) for r in rows) + 4 for j in range(ncol)]
+    L = [max(min(len(r[j]), 34) for r in rows) + (5 if ncol >= 8 else 4) for j in range(ncol)]
     W = [TEXTW * l / sum(L) for l in L]
     for i, r in enumerate(rows):
         for j, c in enumerate(r):
             cell = t.cell(i, j); cell.width = Cm(W[j])
             p = cell.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.0
-            run = p.add_run(c); setfont(run, TAB, bold=(i == 0))
+            run = p.add_run(c); setfont(run, TAB_WIDE if ncol >= 8 else TAB, bold=(i == 0))
             if i == 0: shade(cell, 'D9E2F3')
     for j in range(ncol):
         for cell in t.columns[j].cells: cell.width = Cm(W[j])
@@ -96,7 +96,7 @@ def block(i):
         out.append(lines[i].strip()); i += 1
     return out, i
 
-heading_re = re.compile(r'^(\d+(?:-\d+)?)\. \S')
+heading_re = re.compile(r'^(?:\d+(?:-\d+)?|부록 [A-Z])\. \S')
 i = 0
 while i < len(lines):
     s = lines[i].strip()
@@ -127,11 +127,11 @@ while i < len(lines):
         while i < len(lines) and lines[i].strip().startswith('|'):
             rows.append(lines[i]); i += 1
         table(rows); continue
-    if heading_re.match(s) and len(s) < 40 and not s.endswith('다.'):
+    if heading_re.match(s) and len(s) < 45 and not s.endswith('다.'):
         lvl1 = '-' not in s.split('.')[0]
         para(s, 13 if lvl1 else 11.5, True, after=3, before=8 if lvl1 else 4, keep=True); i += 1; continue
     blk, i = block(i)
-    if blk[0].startswith('표 4 각주:'):
+    if blk[0].startswith('표 4 각주:') or blk[0].startswith('표 5 각주:'):
         for b in blk: para(b, CAP, after=2)
         continue
     para(' '.join(blk))

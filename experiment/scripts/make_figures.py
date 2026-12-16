@@ -52,9 +52,10 @@ def fig_funnel(stages, out):
     ax.set_xlabel('남은 화합물 수 (로그 눈금)')
     ax.xaxis.set_major_formatter(FuncFormatter(thousands))
     tidy(ax, 'x')
-    handles = [plt.Rectangle((0, 0), 1, 1, color=C1),
-               plt.Rectangle((0, 0), 1, 1, color='#a9c8ee')]
-    ax.legend(handles, ['실측', '설계상 예상'], frameon=False, loc='lower right')
+    if not all(measured):
+        handles = [plt.Rectangle((0, 0), 1, 1, color=C1),
+                   plt.Rectangle((0, 0), 1, 1, color='#a9c8ee')]
+        ax.legend(handles, ['실측', '설계상 예상'], frameon=False, loc='lower right')
     fig.savefig(out); plt.close(fig)
 
 
@@ -70,10 +71,13 @@ def fig_attrition(stats, out):
         ax.text(xi, v + total * 0.012, f'{v:,}\n({100*v/total:.1f}%)',
                 ha='center', va='bottom', fontsize=8, color=INK)
     ax.set_xticks(x, labels)
-    ax.set_ylabel('탈락한 화합물 수')
+    ax.set_ylabel('조건을 위반한 화합물 수')
     ax.set_ylim(0, max(vals) * 1.32)
     ax.yaxis.set_major_formatter(FuncFormatter(thousands))
-    ax.set_title(f'1b단계 필터별 탈락 (입력 {total:,}개)', loc='left')
+    ax.set_title(f'1b단계 조건별 위반 수 · 중복 포함 (입력 {total:,}개)', loc='left')
+    ax.text(0.0, -0.30, f'세 수의 합 {sum(vals):,}은 실제 탈락 {total - stats["passed"]:,}보다 크다. '
+            f'한 분자가 여러 조건에 겹쳐 걸리기 때문이다.',
+            transform=ax.transAxes, fontsize=7.6, color=INK2, va='top')
     tidy(ax)
     fig.savefig(out); plt.close(fig)
 
@@ -197,12 +201,11 @@ def main():
         ('ChEMBL 37 전체', 2897819, True),
         ('1a Lipinski/Veber/PAINS', 1806700, True),
         ('1b RotB·Brenk·원소', s1b['passed'], True),
-        ('2a 가벼운 모델 3종', 60000, False),
-        ('2b 무거운 모델 3종', 8000, False),
-        ('3 ADMET·용해도', 1300, False),
-        ('4b 포즈 재채점', 120, False),
-        ('4c GNINA CNN', 40, False),
-        ('6 최종 후보', 8, False),
+        ('2a 가벼운 모델 3종', 26175, True),
+        ('2b 무거운 모델 3종', 2129, True),
+        ('3 ADMET·용해도', 775, True),
+        ('4b 포즈 재채점', 120, True),
+        ('6 최종 후보', 8, True),
     ]
     fig_funnel(stages, os.path.join(figdir, 'fig01_funnel.png'))
     fig_attrition(s1b, os.path.join(figdir, 'fig02_filter_attrition.png'))
