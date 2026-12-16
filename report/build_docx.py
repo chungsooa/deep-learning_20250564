@@ -71,7 +71,24 @@ def table(rows):
     t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
     # 열 너비: 열별 최대 글자 수 비율(최소·최대 제한)
     L = [max(min(len(r[j]), 34) for r in rows) + (5 if ncol >= 8 else 4) for j in range(ncol)]
+    # 한 낱말이 잘려 줄바꿈되지 않도록 열마다 최소 너비를 준다
+    _size = TAB_WIDE if ncol >= 8 else TAB
+    _unit = _size * 0.0353 * 0.98
+    def _tw(word):
+        return sum(1.0 if ord(c) > 0x2000 else 0.55 for c in word) * _unit
+    MIN = [min(max(max((_tw(w) for w in r[j].split()), default=0) for r in rows) + 0.22, 4.2)
+           for j in range(ncol)]
     W = [TEXTW * l / sum(L) for l in L]
+    for _ in range(8):
+        short = [j for j in range(ncol) if W[j] < MIN[j] - 1e-6]
+        if not short: break
+        need = sum(MIN[j] - W[j] for j in short)
+        slack = [(j, W[j] - MIN[j]) for j in range(ncol) if W[j] > MIN[j]]
+        tot = sum(v for _, v in slack)
+        if tot <= 0: break
+        take = min(need, tot * 0.9)
+        for j, v in slack: W[j] -= take * v / tot
+        for j in short: W[j] += take * (MIN[j] - W[j]) / need
     for i, r in enumerate(rows):
         for j, c in enumerate(r):
             cell = t.cell(i, j); cell.width = Cm(W[j])

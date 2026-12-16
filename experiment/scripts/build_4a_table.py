@@ -18,7 +18,8 @@ for cid, s in scores.items():
     row = {'chembl_id': cid, 'smiles': s['smiles'],
            'vina_best': vb, 'vina_mean_top3': float(s['vina_mean_top3']),
            'heavy_atoms': ha,
-           'ligand_efficiency': round(-vb*1.366/ha, 4) if ha else '',
+           # LE = (−Vina 점수) ÷ 중원자 수. Vina 점수는 이미 kcal/mol이라 1.366(RT·ln10) 환산을 곱하지 않는다.
+           'ligand_efficiency': round(-vb/ha, 4) if ha else '',
            'mol_weight': round(Descriptors.MolWt(m),1) if m else '',
            'qed': round(QED.qed(m),3) if m else ''}
     p = preds.get(cid, {})
