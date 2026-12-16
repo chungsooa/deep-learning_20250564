@@ -162,7 +162,7 @@ UniProt P09874 · ChEMBL CHEMBL3105 · PDB 7KK4 · 해상도 1.96 Å · 공결�
 - 비싼 모델이 더 낫지 않았다. ChemBERTa-2는 40.7분을 쓰고 ROC-AUC 0.719, SVM은 64초를 쓰고 0.916이었다.
 - 무료 Colab이 CUDA 13으로 올라가 GNINA 1.3이 요구하는 libnvToolsExt.so.1이 사라진 것이 GNINA를 탈락시켰고, 4b 재채점을 Vina·Vinardo 2종으로 바꿨다.
 - GNINA는 과제 명세에 들어 있는 모델이다. 쓰지 않은 것이 아니라 무료 Colab이 CUDA 13으로 올라가면서 GNINA 1.3이 요구하는 라이브러리가 사라져 실행하지 못했다. 의존성을 수동으로 채우다 중단했다.
-- 하드웨어는 노트북(Intel Core Ultra 5 226V 8코어, RAM 16 GB, NVIDIA GPU 없음), 컨테이너 4코어, Colab 무료 T4다.
+- 하드웨어는 노트북(Intel Core Ultra 5 226V 8코어, RAM 16 GB, NVIDIA GPU 없음), 4코어 CPU 서버, Colab 무료 T4다.
 - 4a 도킹의 실제 계산 시간은 101분이다(리간드당 7.8초 × 775개).
 
 **[사실 — 표 2에 들어갈 열]**
@@ -189,7 +189,7 @@ UniProt P09874 · ChEMBL CHEMBL3105 · PDB 7KK4 · 해상도 1.96 Å · 공결�
 | 3단계 ADMET 기준 | hERG·DILI·AMES < 0.5 등 일반 기준 | 승인 약물이 통과하도록 보정, DILI는 하드 필터에서 제외 | 일반 기준으로는 통과 0개이고 승인 약물 4종도 전부 탈락 |
 | 도킹 격자 | 7KK4 리간드 중심 | 체인 A로 고정 | 비대칭 단위에 복합체가 둘이고 체인 B 중심이 전혀 다름 |
 | 4b 재채점 함수 | Vina·Vinardo·GNINA CNN 3종 합의 | Vina·Vinardo 2종 합의 | 무료 Colab이 CUDA 13으로 올라가 GNINA 1.3이 요구하는 `libnvToolsExt.so.1`이 없음 |
-| 7단계 생성 | 컨테이너에서 REINVENT 4 강화학습 | 공주 님 컴퓨터 CPU에서 실행 + prior 샘플링·GA 대조 실험 | 컨테이너는 실행 환경 설치가 권한에 막힘 |
+| 7단계 생성 | 4코어 CPU 서버에서 REINVENT 4 강화학습 | 로컬 노트북 CPU에서 실행 + prior 샘플링·GA 대조 실험 | 4코어 CPU 서버는 실행 환경 설치가 권한에 막힘 |
 | PARP2 선택성 지표 | 후보 순위에 선택성을 반영 | 지표를 만들었으나 쓰지 않음 | 승인 약물 검증에서 니라파립을 +1.14로 틀리게 예측(실제는 PARP2 쪽). 학습셋 86.6%가 PARP1과 겹쳐 두 모델이 독립이 아님 |
 
 > **[지침]**

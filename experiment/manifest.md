@@ -194,7 +194,7 @@ CYP2D6 131 · AMES 122 · logP 77
 | `receptor_chainA.pdb` | 7KK4 체인 A 단백질만 (09L·결정수·이온 제거), 2,684원자 |
 | `ligand_09L_chainA.pdb` | 공결정 올라파립 32원자 — 재도킹 RMSD 검증 기준 |
 | `parp1_docking_colab.ipynb` | 무료 Colab용 도킹 노트북 (정적 Vina·GNINA 바이너리 내려받기 → 4a/4b/4c). Drive 마운트 없이 동작 |
-| `run_docking_windows.py` | 4a 포즈 생성을 공주 님 Windows 노트북에서 돌리는 스크립트. 리간드별 이어돌리기 지원, Meeko로 PDBQT 생성 |
+| `run_docking_windows.py` | 4a 포즈 생성을 로컬 Windows 노트북에서 돌리는 스크립트. 리간드별 이어돌리기 지원, Meeko로 PDBQT 생성 |
 | `redock_validation.json` | 재도킹 RMSD 검증 실측값 (아래) |
 
 **도킹 박스** (7KK4 체인 A 09L 중원자 중심 기준)
@@ -205,7 +205,7 @@ CYP2D6 131 · AMES 122 · logP 77
 | 박스 | 24 × 24 × 24 Å |
 | 주의 | 비대칭 단위에 복합체가 둘(A, B). 체인 B 중심은 (22.443, 6.144, 17.139)로 전혀 다르다 |
 
-**재도킹 RMSD 검증 — 통과** (2026-12-14, 공주 님이 Colab에서 직접 실행. `redock_validation.json`)
+**재도킹 RMSD 검증 — 통과** (2026-12-14, 무료 Colab에서 실행. `redock_validation.json`)
 
 | 항목 | 값 |
 | --- | --- |
@@ -217,7 +217,7 @@ CYP2D6 131 · AMES 122 · logP 77
 
 즉 이 격자 설정은 공결정 올라파립의 결합 포즈를 1.25 Å 안에서 재현한다. **이 검증을 통과했으므로 4단계 도킹 점수를 보고서에 쓸 수 있다.** 다만 2위 이하 포즈가 최대 9.29 Å까지 벌어지므로 단일 포즈 점수만 믿지 말고 4b 재채점(Vina·Vinardo·GNINA) 합의를 함께 쓴다.
 
-### 4a 포즈 생성 — 완료 (2026-12-15, 공주 님 Windows 노트북)
+### 4a 포즈 생성 — 완료 (2026-12-15, 로컬 Windows 노트북)
 
 775개 전부 성공. 결과 `04_docking/stage4a_results.csv`, 요약 `stage4a_stats.json`.
 점수는 포즈 파일(PDBQT)의 `REMARK VINA RESULT`에서 읽었다.
@@ -238,7 +238,7 @@ CYP2D6 131 · AMES 122 · logP 77
 2. **도킹 점수와 QSAR 예측 활성의 상관은 r = −0.327로 약하다.** 두 증거가 상당 부분
    독립이라는 뜻이라 합의로 쓰면 가치가 있지만, 도킹 점수 하나로 순위를 매기면 안 된다.
 
-### 양성 대조군 도킹 검증 — 실행 완료 (2026-12-15, 공주 님 노트북, 126분)
+### 양성 대조군 도킹 검증 — 실행 완료 (2026-12-15, 로컬 노트북, 126분)
 
 승인 약물 4종 + DUD-E식 디코이 1,000개를 **4a와 똑같은 조건으로** 도킹했다.
 1,004개 중 1,003개 성공(1개는 리간드 준비 실패). `validation_docking_ranked.csv`, `validation_docking_stats.json`.
@@ -474,7 +474,7 @@ Zenodo 10.5281/zenodo.15641296, Apache 2.0). 공개 범용 prior이고 **PARP1�
 → 7단계의 본래 설계(PARP1 QSAR 점수를 보상으로 쓰는 강화학습)가 왜 필요한지의 직접 근거.
 
 **실행 중(이 컨테이너 밖)**: 강화학습(staged learning) 단계. 이 컨테이너에서는 REINVENT 4 실행 환경
-설치가 권한 때문에 막혀, **공주 님 본인 컴퓨터에서 CPU로 돌리는 중**이다(보상 = QED·SA·MW·logP,
+설치가 권한 때문에 막혀, **로컬 노트북에서 CPU로 돌렸다**(보상 = QED·SA·MW·logP,
 Murcko 다양성 필터). 결과가 오면 이 절에 표와 그림을 추가한다. 위 표는 prior 기본 샘플링 결과만
 파이프라인에 재통과시킨 것이다. `fig17`
 
@@ -509,7 +509,7 @@ GA가 찾은 것은 더 좋은 분자가 아니라 **LightGBM의 빈틈**이다.
 
 ### 7단계 (3) REINVENT 4 강화학습 — 물성을 보상으로 둔 경우
 
-공주 님 컴퓨터(CPU)에서 실행. staged learning(DAP, sigma 128), 200스텝 × 배치 128.
+로컬 노트북(CPU)에서 실행. staged learning(DAP, sigma 128), 200스텝 × 배치 128.
 **보상 = QED · SA(쉬울수록 좋게) · MW 250~500 · logP 0~4.5 의 기하평균**,
 IdenticalMurckoScaffold 다양성 필터(bucket 25). **활성 예측은 보상에 들어가지 않았다.**
 
