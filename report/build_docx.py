@@ -65,11 +65,20 @@ def figfile(n):
     return glob.glob(FIG + f'fig{FILENO[int(n)]:02d}_*.png')[0]
 
 # 보고서 번호 기준 그림 너비(cm)
-WIDTH = {4: 11, 10: 8.3, 11: 8.3, 6: 11, 14: 12, 13: 11, 19: 15}
+WIDTH = {4: 11, 10: 8.3, 11: 8.3, 6: 11, 14: 15.5, 13: 11, 19: 15}
 def picture(container, n, width):
     p = container.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(2); p.paragraph_format.keep_with_next = True
     p.add_run().add_picture(figfile(n), width=Cm(width))
+
+def no_split(table, header_repeat=False):
+    """표의 각 행이 페이지 경계에서 쪼개지지 않게 한다. Word가 행을 통째로 다음 쪽으로 넘긴다."""
+    for ri, row in enumerate(table.rows):
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement('w:cantSplit'))
+        if header_repeat and ri == 0:
+            trPr.append(OxmlElement('w:tblHeader'))   # 쪽이 넘어가면 머리행을 다시 그린다
+
 
 def shade(cell, hexcolor):
     tcPr = cell._element.get_or_add_tcPr(); sh = OxmlElement('w:shd')
@@ -80,11 +89,12 @@ def table(rows):
     rows = [r for r in rows if not all(re.fullmatch(r'-+', c) for c in r)]
     ncol = len(rows[0])
     t = doc.add_table(rows=len(rows), cols=ncol); t.style = 'Table Grid'
+    no_split(t, header_repeat=True)
     t.alignment = WD_TABLE_ALIGNMENT.CENTER; t.autofit = False
     # 열 너비: 열별 최대 글자 수 비율(최소·최대 제한)
-    L = [max(min(len(r[j]), 34) for r in rows) + (5 if ncol >= 8 else 4) for j in range(ncol)]
+    L = [max(min(len(r[j]), 34) for r in rows) + (5 if ncol >= 10 else 4) for j in range(ncol)]
     # 한 낱말이 잘려 줄바꿈되지 않도록 열마다 최소 너비를 준다
-    _size = TAB_WIDE if ncol >= 8 else TAB
+    _size = TAB_WIDE if ncol >= 10 else TAB
     _unit = _size * 0.0353 * 0.98
     def _tw(word):
         return sum(1.0 if ord(c) > 0x2000 else 0.55 for c in word) * _unit
@@ -105,7 +115,7 @@ def table(rows):
         for j, c in enumerate(r):
             cell = t.cell(i, j); cell.width = Cm(W[j])
             p = cell.paragraphs[0]; p.paragraph_format.space_after = Pt(0); p.paragraph_format.line_spacing = 1.0
-            run = p.add_run(c); setfont(run, TAB_WIDE if ncol >= 8 else TAB, bold=(i == 0))
+            run = p.add_run(c); setfont(run, TAB_WIDE if ncol >= 10 else TAB, bold=(i == 0))
             if i == 0: shade(cell, 'D9E2F3')
     for j in range(ncol):
         for cell in t.columns[j].cells: cell.width = Cm(W[j])
@@ -141,6 +151,7 @@ while i < len(lines):
             assert lines[j].strip() == '그림 11 위치'
             cap7, j = block(j + 1)
             t = doc.add_table(rows=1, cols=2); t.alignment = WD_TABLE_ALIGNMENT.CENTER
+            no_split(t)
             for k, (fn, cp, w) in enumerate(((10, cap6, 6.4), (11, cap7, 10.2))):
                 cell = t.cell(0, k); cell.width = Cm(w + 0.2)
                 cell.paragraphs[0].paragraph_format.space_after = Pt(0)
@@ -152,6 +163,11 @@ while i < len(lines):
     if re.match(r'^표 \d+\. ', s):
         para(s, CAP + 0.5, True, after=2, before=4, keep=True); i += 1
         while not lines[i].strip(): i += 1
+        rows = []
+        while i < len(lines) and lines[i].strip().startswith('|'):
+            rows.append(lines[i]); i += 1
+        table(rows); continue
+    if s.startswith('|'):          # 번호 없는 표도 표로 그린다 (안 그리면 마크다운이 글로 찍힌다)
         rows = []
         while i < len(lines) and lines[i].strip().startswith('|'):
             rows.append(lines[i]); i += 1

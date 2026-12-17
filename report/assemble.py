@@ -31,6 +31,12 @@ for p in files:
     print(f'  {p.name:>7}  {len(body):>6}자')
 text = '\n\n'.join(parts) + '\n'
 
+# --- 솔라 출력 정규화: 표에 붙은 자리표시를 절 제목 형식으로 ---
+# 표는 그림과 달리 자리표시를 쓰지 않는다. `[표 N 위치] 표 N. 제목`으로 나오면 `### 표 N. 제목`으로 고친다.
+text, n_tfix = re.subn(r'^\[표 \d+ 위치\]\s*표 \d+\.\s*(.+)$', r'### 표 0. \1', text, flags=re.M)
+if n_tfix:
+    print(f'표 자리표시 {n_tfix}곳을 절 제목 형식으로 고침')
+
 # --- 그림 번호 다시 매기기: 자리표시와 바로 아래 캡션을 같은 번호로 ---
 fig = [0]
 def _fig_mark(m):
