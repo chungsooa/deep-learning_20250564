@@ -1,7 +1,9 @@
 """4b 재채점 결과를 4a 표와 합치고 통계를 낸다."""
 import csv, json, math, statistics, sys, os
+import pathlib
 
-E = '/mnt/project-files/experiment'
+# experiment 폴더 위치는 이 스크립트 기준으로 찾는다(환경에 무관하게 동작)
+E = str(pathlib.Path(__file__).resolve().parent.parent)
 res = {r['chembl_id']: r for r in csv.DictReader(open(sys.argv[1]))}
 a4 = {r['chembl_id']: r for r in csv.DictReader(open(E + '/04_docking/stage4a_results.csv'))}
 

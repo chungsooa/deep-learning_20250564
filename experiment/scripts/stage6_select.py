@@ -2,6 +2,7 @@
 4b 통과 120개에 대해 (1) 합성 난이도 SA score, (2) 학습셋 대비 신규성,
 (3) Butina 골격 군집화를 계산하고, 군집마다 하나씩 뽑아 최종 후보를 고른다."""
 import csv, json, os, sys
+import pathlib
 from rdkit.Chem import RDConfig
 sys.path.append(os.path.join(RDConfig.RDContribDir, 'SA_Score'))
 import sascorer
@@ -11,7 +12,8 @@ from rdkit.Chem.Scaffolds import MurckoScaffold
 from rdkit.ML.Cluster import Butina
 RDLogger.DisableLog('rdApp.*')
 
-E = '/mnt/project-files/experiment'
+# experiment 폴더 위치는 이 스크립트 기준으로 찾는다(환경에 무관하게 동작)
+E = str(pathlib.Path(__file__).resolve().parent.parent)
 top = list(csv.DictReader(open(sys.argv[1])))
 train = list(csv.DictReader(open(E + '/02_qsar/trainset.csv')))
 drugs = list(csv.DictReader(open(E + '/02_qsar/holdout_drugs.csv')))

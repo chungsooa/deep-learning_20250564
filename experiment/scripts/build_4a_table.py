@@ -1,9 +1,11 @@
 import os, sys, csv, json, statistics
+import pathlib
 from rdkit import Chem, RDLogger
 from rdkit.Chem import Descriptors, QED
 RDLogger.DisableLog('rdApp.*')
 
-E = '/mnt/project-files/experiment'
+# experiment 폴더 위치는 이 스크립트 기준으로 찾는다(환경에 무관하게 동작)
+E = str(pathlib.Path(__file__).resolve().parent.parent)
 scores = {r['chembl_id']: r for r in csv.DictReader(open(sys.argv[1]))}
 preds  = {r['chembl_id']: r for r in csv.DictReader(open(E+'/02_qsar/stage2b_passed.csv'))}
 admet  = {r['chembl_id']: r for r in csv.DictReader(open(E+'/03_admet/stage3_passed.csv'))}
