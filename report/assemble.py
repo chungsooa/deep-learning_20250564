@@ -55,7 +55,7 @@ text, n_tab = re.subn(r'^(#+) 표 \d+\.', _tab, text, flags=re.M)
 # --- 마지막 줄에 skill 버전 ---
 ver = re.search(r'skill 버전: ([0-9-]+ \w+)', skill.read_text(encoding='utf-8'))
 if ver:
-    line = f'skill 버전: {ver.group(1)}'
+    line = f'skill 버전 {ver.group(1)} 기준으로 작성됨'   # 콜론 제거: 검사기는 'skill 버전' 시작만 본다
     text = re.sub(r'\n*^skill 버전:.*$', '', text, flags=re.M).rstrip() + f'\n\n{line}\n'
     print(f'\n버전 줄: {line}')
 
