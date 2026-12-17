@@ -1,4 +1,4 @@
-import re, sys, glob
+import re, os, sys, glob, pathlib
 from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -7,10 +7,16 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
 SRC, OUT = sys.argv[1], sys.argv[2]
-FIG = '/mnt/project-files/experiment/figures/'
+# 저장소 루트는 이 스크립트(report/build_docx.py)의 상위 폴더다. 절대경로를 박지 않는다.
+_ROOT = pathlib.Path(__file__).resolve().parent.parent
+FIG = str(_ROOT / 'experiment' / 'figures') + os.sep
 FONT = '맑은 고딕'
 BODY, CAP, TAB, TAB_WIDE = 11, 9, 8.5, 7.5
-lines = open(SRC, encoding='utf-8').read().split('\n')
+_raw = open(SRC, encoding='utf-8').read()
+# 솔라 출력 정규화: `[그림 N 위치]`·`[그림 N 위치 (부록 A)]` → `그림 N 위치`, `##`/`###` 제목 → 맨 제목
+_raw = re.sub(r'^\[그림 (\d+) 위치[^\]]*\]$', r'그림 \1 위치', _raw, flags=re.M)
+_raw = re.sub(r'^#{2,4} ', '', _raw, flags=re.M)
+lines = _raw.split('\n')
 
 doc = Document()
 sec = doc.sections[0]
@@ -50,10 +56,16 @@ def caption(cell_or_doc, caplines):
         r = p.add_run(' ' + c); setfont(r, CAP)
     return p
 
-def figfile(n):
-    return glob.glob(FIG + f'fig{int(n):02d}_*.png')[0]
+# 보고서 그림 번호 → experiment/figures/ 파일 번호 (references/figures.md의 대조표)
+FILENO = {1: 1, 2: 8, 3: 16, 4: 2, 5: 4, 6: 9, 7: 15, 8: 10, 9: 12, 10: 6,
+          11: 7, 12: 11, 13: 14, 14: 13, 15: 20, 16: 17, 17: 18, 18: 19,
+          19: 21, 20: 3, 21: 5}
 
-WIDTH = {2: 11, 6: 8.3, 7: 8.3, 9: 11, 13: 12, 14: 11, 21: 15}
+def figfile(n):
+    return glob.glob(FIG + f'fig{FILENO[int(n)]:02d}_*.png')[0]
+
+# 보고서 번호 기준 그림 너비(cm)
+WIDTH = {4: 11, 10: 8.3, 11: 8.3, 6: 11, 14: 12, 13: 11, 19: 15}
 def picture(container, n, width):
     p = container.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(2); p.paragraph_format.keep_with_next = True
@@ -123,13 +135,13 @@ while i < len(lines):
     m = re.fullmatch(r'그림 (\d+) 위치', s)
     if m:
         n = int(m.group(1))
-        if n == 6:   # 그림 6·7 나란히
+        if n == 10:   # 그림 10·11(타겟 틀린 모델 vs 맞춘 모델) 나란히
             cap6, j = block(i + 1)
             while not lines[j].strip(): j += 1
-            assert lines[j].strip() == '그림 7 위치'
+            assert lines[j].strip() == '그림 11 위치'
             cap7, j = block(j + 1)
             t = doc.add_table(rows=1, cols=2); t.alignment = WD_TABLE_ALIGNMENT.CENTER
-            for k, (fn, cp, w) in enumerate(((6, cap6, 6.4), (7, cap7, 10.2))):
+            for k, (fn, cp, w) in enumerate(((10, cap6, 6.4), (11, cap7, 10.2))):
                 cell = t.cell(0, k); cell.width = Cm(w + 0.2)
                 cell.paragraphs[0].paragraph_format.space_after = Pt(0)
                 picture(cell, fn, w); caption(cell, cp)
